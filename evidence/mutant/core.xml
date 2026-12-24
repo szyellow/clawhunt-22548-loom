@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="20" time="0.085" timestamp="2026-12-23T09:32:40.795188+08:00"><testcase classname="test_closure" name="test_interleaved[0]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[1]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[2]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[3]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[4]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[5]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[6]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[7]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[8]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[9]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[10]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[11]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[12]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[13]" time="0.001" /><testcase classname="test_closure" name="test_interleaved[14]" time="0.002" /><testcase classname="test_closure" name="test_interleaved[15]" time="0.001" /><testcase classname="test_closure" name="test_isolation" time="0.000" /><testcase classname="test_closure" name="test_assignment_only" time="0.000" /><testcase classname="test_closure" name="test_transitive" time="0.001"><failure message="loom.syntax.LoomError: unbound at 5:13: step">&lt;task&gt;\tests\test_closure.py:67: in test_transitive
+    assert run("""x: local = 3
+loom\runtime.py:121: in run
+    return VM().load(source, initial)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:42: in load
+    return self.block(tree.body, scope, plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:72: in block
+    scope.local[node.target.id] = Cell(expr(node.value))
+                                       ^^^^^^^^^^^^^^^^
+loom\runtime.py:67: in expr
+    return self.eval(node, scope, plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:108: in eval
+    return self.call(sub(node.func), *(sub(a) for a in node.args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:56: in call
+    self.block(fn.node.body, scope, fn.plan)
+loom\runtime.py:78: in block
+    scope.make(node, plan)
+loom\frames.py:39: in make
+    table[key] = self.slot((depth - 1, name), node)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\frames.py:32: in slot
+    raise LoomError("unbound", node, spelling)
+E   loom.syntax.LoomError: unbound at 5:13: step</failure></testcase><testcase classname="test_closure" name="test_late_shadow" time="0.001" /></testsuite></testsuites>

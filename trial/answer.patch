@@ -1,0 +1,310 @@
+diff --git a/loom/frames.py b/loom/frames.py
+index 3053e0c..2b864fc 100644
+--- a/loom/frames.py
++++ b/loom/frames.py
+@@ -1,48 +1,44 @@
+-"""Frames, upvalues and function construction."""
+-
+-from dataclasses import dataclass
+-
+-from .syntax import LoomError
+-
+-
+-@dataclass
+-class Cell:
+-    value: object
+-
+-
+-@dataclass
+-class Function:
+-    node: object
+-    plan: object
+-    captures: dict
+-
+-
+-class Frame:
+-    def __init__(self, captures=None):
+-        self.local = {}
+-        self.captures = {} if captures is None else captures
+-        self.exports = []
+-
+-    def slot(self, ref, node):
+-        if ref is not None:
+-            depth, name = ref
+-            cell = self.local.get(name) if depth == 0 else self.captures.get(ref)
+-            if cell is not None:
+-                return cell
+-        spelling = getattr(node, "id", getattr(node, "name", "?"))
+-        raise LoomError("unbound", node, spelling)
+-
+-    def make(self, node, plan):
+-        own = self.local[node.name] = Cell(None)
+-        table = {}
+-        for depth, name in plan.free[node]:
+-            key = (depth, name)
+-            table[key] = self.slot((depth - 1, name), node)
+-            self.exports.append((table, key))
+-        own.value = Function(node, plan, table)
+-
+-    def close(self):
+-        for table, key in self.exports:
+-            table[key] = Cell(table[key].value)
+-        self.exports.clear()
+-        self.local.clear()
++"""Frames, upvalues and function construction."""
++
++from dataclasses import dataclass
++
++from .syntax import LoomError
++
++
++@dataclass
++class Cell:
++    value: object
++
++
++@dataclass
++class Function:
++    node: object
++    plan: object
++    captures: dict
++
++
++class Frame:
++    def __init__(self, captures=None):
++        self.local = {}
++        self.captures = {} if captures is None else captures
++
++    def slot(self, ref, node):
++        if ref is not None:
++            depth, name = ref
++            cell = self.local.get(name) if depth == 0 else self.captures.get(ref)
++            if cell is not None:
++                return cell
++        spelling = getattr(node, "id", getattr(node, "name", "?"))
++        raise LoomError("unbound", node, spelling)
++
++    def make(self, node, plan):
++        own = self.local[node.name] = Cell(None)
++        table = {}
++        for depth, name in plan.free[node]:
++            key = (depth, name)
++            table[key] = self.slot((depth - 1, name), node)
++        own.value = Function(node, plan, table)
++
++    def close(self):
++        # Escaping functions already hold the shared cells, independently of this frame.
++        self.local.clear()
+diff --git a/loom/resolve.py b/loom/resolve.py
+index 66fd39c..bd60eae 100644
+--- a/loom/resolve.py
++++ b/loom/resolve.py
+@@ -1,42 +1,44 @@
+-"""Static links. Slots are addressed by (lexical distance, spelling)."""
+-
+-import ast
+-
+-from .syntax import LoomError
+-
+-
+-class Resolver(ast.NodeVisitor):
+-    def __init__(self, globals_):
+-        self.scopes = [set(globals_)]
+-        self.functions = []
+-        self.bindings = {}
+-        self.free = {}
+-
+-    def declare(self, name, node):
+-        if name in self.scopes[-1]:
+-            raise LoomError("duplicate", node, name)
+-        self.scopes[-1].add(name)
+-
+-    def visit_FunctionDef(self, node):
+-        self.declare(node.name, node)
+-        self.scopes.append({x.arg for x in node.args.args})
+-        self.functions.append(node)
+-        self.free[node] = set()
+-        for line in node.body:
+-            self.visit(line)
+-        self.functions.pop()
+-        self.scopes.pop()
+-
+-    def visit_AnnAssign(self, node):
+-        self.visit(node.value)
+-        self.declare(node.target.id, node.target)
+-
+-    def visit_Name(self, node):
+-        for depth, scope in enumerate(reversed(self.scopes)):
+-            if node.id in scope:
+-                slot = (depth, node.id)
+-                self.bindings[node] = slot
+-                if depth:
+-                    self.free[self.functions[-1]].add(slot)
+-                return
+-        self.bindings[node] = None
++"""Static links. Slots are addressed by (lexical distance, spelling)."""
++
++import ast
++
++from .syntax import LoomError
++
++
++class Resolver(ast.NodeVisitor):
++    def __init__(self, globals_):
++        self.scopes = [set(globals_)]
++        self.functions = []
++        self.bindings = {}
++        self.free = {}
++
++    def declare(self, name, node):
++        if name in self.scopes[-1]:
++            raise LoomError("duplicate", node, name)
++        self.scopes[-1].add(name)
++
++    def visit_FunctionDef(self, node):
++        self.declare(node.name, node)
++        self.scopes.append({x.arg for x in node.args.args})
++        self.functions.append(node)
++        self.free[node] = set()
++        for line in node.body:
++            self.visit(line)
++        self.functions.pop()
++        self.scopes.pop()
++
++    def visit_AnnAssign(self, node):
++        self.visit(node.value)
++        self.declare(node.target.id, node.target)
++
++    def visit_Name(self, node):
++        for depth, scope in enumerate(reversed(self.scopes)):
++            if node.id in scope:
++                slot = (depth, node.id)
++                self.bindings[node] = slot
++                # Each intervening function forwards the cell at its own lexical distance.
++                for offset in range(depth):
++                    function = self.functions[-1 - offset]
++                    self.free[function].add((depth - offset, node.id))
++                return
++        self.bindings[node] = None
+diff --git a/tests/test_regression.py b/tests/test_regression.py
+new file mode 100644
+index 0000000..ee453f0
+--- /dev/null
++++ b/tests/test_regression.py
+@@ -0,0 +1,116 @@
++import gc
++import weakref
++
++import pytest
++
++from loom import VM, LoomError, run
++
++
++def test_escaped_pairs_share_only_within_one_call():
++    vm = VM()
++    make = vm.load("""def make(x):
++    def put(v):
++        x = v
++    def get():
++        return x
++    return (put, get)
++make""")
++    put, get = vm.call(make, 5)
++    other_put, other_get = vm.call(make, 5)
++    vm.call(put, 8)
++    assert (vm.call(get), vm.call(other_get)) == (8, 5)
++    vm.call(other_put, 9)
++    assert (vm.call(get), vm.call(other_get)) == (8, 9)
++
++
++def test_forwarding_and_later_shadow():
++    vm = VM()
++    middle, read = vm.load("""x: local = 3
++def middle():
++    def bump():
++        x = x + 1
++    x: local = x + 10
++    def inner():
++        return x
++    return (bump, inner)
++def read():
++    return x
++(middle, read)""")
++    bump, inner = vm.call(middle)
++    vm.call(bump)
++    assert (vm.call(read), vm.call(inner)) == (4, 13)
++
++
++def test_exception_unwind():
++    assert run("""saved: local = None
++def escape(x):
++    def read():
++        return x
++    def write():
++        x = 7
++    saved = (read, write)
++    raise 1
++try:
++    escape(2)
++except:
++    saved[1]()
++saved[0]()""") == 7
++
++
++def test_recursive_generations():
++    assert run("""def build(n):
++    def bump():
++        n = n + 1
++    def read():
++        return n
++    if n:
++        return (bump, read, build(n - 1))
++    return (bump, read)
++a: local = build(1)
++a[2][0]()
++a[0]()
++(a[1](), a[2][1]())""") == (2, 1)
++
++
++@pytest.mark.parametrize("statement", ["missing = 1", "missing"])
++def test_unbound_is_deferred(statement):
++    vm = VM()
++    fn = vm.load(f"""def f(flag):
++    if flag:
++        {statement}
++    missing: local = 3
++    return missing
++f""")
++    assert vm.call(fn, False) == 3
++    with pytest.raises(LoomError) as caught:
++        vm.call(fn, True)
++    error = caught.value
++    assert (error.kind, error.detail, error.line, error.column) == ("unbound", "missing", 3, 9)
++
++
++def test_only_required_objects_survive():
++    class Payload:
++        pass
++
++    vm = VM()
++    keep, discard = Payload(), Payload()
++    live, dead = weakref.ref(keep), weakref.ref(discard)
++    factory = vm.load("""def make(a, b):
++    def unused():
++        return b
++    def middle():
++        def read():
++            return a
++        return read
++    return middle
++make(first, second)""", {"first": keep, "second": discard})
++    del keep, discard
++    gc.collect()
++    assert dead() is None
++    assert live() is not None
++    read = vm.call(factory)
++    del factory
++    assert vm.call(read) is live()
++    del read
++    gc.collect()
++    assert live() is None

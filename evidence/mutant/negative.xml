@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="0.068" timestamp="2026-12-23T09:32:44.186545+08:00"><testcase classname="tests.test_regression" name="test_shared_not_global" time="0.001"><failure message="assert (8, 8) == (-4, 8)&#10;  &#10;  At index 0 diff: 8 != -4&#10;  Use -v to get more diff">tests\test_regression.py:16: in test_shared_not_global
+    assert (vm.call(get), vm.call(other)) == (-4, 8)
+E   assert (8, 8) == (-4, 8)
+E     
+E     At index 0 diff: 8 != -4
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_regression" name="test_skipped_scope" time="0.001"><failure message="loom.syntax.LoomError: unbound at 3:9: leaf">tests\test_regression.py:20: in test_skipped_scope
+    assert run("""def owner(x):
+loom\runtime.py:121: in run
+    return VM().load(source, initial)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:42: in load
+    return self.block(tree.body, scope, plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:72: in block
+    scope.local[node.target.id] = Cell(expr(node.value))
+                                       ^^^^^^^^^^^^^^^^
+loom\runtime.py:67: in expr
+    return self.eval(node, scope, plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:108: in eval
+    return self.call(sub(node.func), *(sub(a) for a in node.args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:56: in call
+    self.block(fn.node.body, scope, fn.plan)
+loom\runtime.py:78: in block
+    scope.make(node, plan)
+loom\frames.py:40: in make
+    table[key] = self.slot((depth - 1, name), node)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\frames.py:33: in slot
+    raise LoomError("unbound", node, spelling)
+E   loom.syntax.LoomError: unbound at 3:9: leaf</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="0.088" timestamp="2026-12-23T09:32:42.110821+08:00"><testcase classname="test_lifetime" name="test_module_release" time="0.007" /><testcase classname="test_lifetime" name="test_selective_capture" time="0.004"><failure message="loom.syntax.LoomError: unbound at 5:9: leaf">&lt;task&gt;\tests\test_lifetime.py:44: in test_selective_capture
+    leaf = vm.call(middle)
+           ^^^^^^^^^^^^^^^
+loom\runtime.py:56: in call
+    self.block(fn.node.body, scope, fn.plan)
+loom\runtime.py:78: in block
+    scope.make(node, plan)
+loom\frames.py:39: in make
+    table[key] = self.slot((depth - 1, name), node)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\frames.py:32: in slot
+    raise LoomError("unbound", node, spelling)
+E   loom.syntax.LoomError: unbound at 5:9: leaf</failure></testcase><testcase classname="test_lifetime" name="test_overwrite_release" time="0.012" /></testsuite></testsuites>

@@ -1,0 +1,194 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="64" skipped="0" tests="64" time="0.114" timestamp="2026-12-23T05:23:46.076743+08:00"><testcase classname="mutant" name="test_closure[0]" time="0.001"><failure message="assert (1, 0, 11, 2, 10, 999) == (1, 1, 11, 2, 11, 999)&#10;  &#10;  At index 1 diff: 0 != 1&#10;  Use -v to get more diff">E   assert (1, 0, 11, 2, 10, 999) == (1, 1, 11, 2, 11, 999)
+      
+      At index 1 diff: 0 != 1
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[1]" time="0.001"><failure message="assert (2, 1, 12, 3, 11, 999) == (2, 2, 12, 3, 12, 999)&#10;  &#10;  At index 1 diff: 1 != 2&#10;  Use -v to get more diff">E   assert (2, 1, 12, 3, 11, 999) == (2, 2, 12, 3, 12, 999)
+      
+      At index 1 diff: 1 != 2
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[2]" time="0.001"><failure message="assert (3, 2, 13, 4, 12, 999) == (3, 3, 13, 4, 13, 999)&#10;  &#10;  At index 1 diff: 2 != 3&#10;  Use -v to get more diff">E   assert (3, 2, 13, 4, 12, 999) == (3, 3, 13, 4, 13, 999)
+      
+      At index 1 diff: 2 != 3
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[3]" time="0.001"><failure message="assert (4, 3, 14, 5, 13, 999) == (4, 4, 14, 5, 14, 999)&#10;  &#10;  At index 1 diff: 3 != 4&#10;  Use -v to get more diff">E   assert (4, 3, 14, 5, 13, 999) == (4, 4, 14, 5, 14, 999)
+      
+      At index 1 diff: 3 != 4
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[4]" time="0.001"><failure message="assert (5, 4, 15, 6, 14, 999) == (5, 5, 15, 6, 15, 999)&#10;  &#10;  At index 1 diff: 4 != 5&#10;  Use -v to get more diff">E   assert (5, 4, 15, 6, 14, 999) == (5, 5, 15, 6, 15, 999)
+      
+      At index 1 diff: 4 != 5
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[5]" time="0.001"><failure message="assert (6, 5, 16, 7, 15, 999) == (6, 6, 16, 7, 16, 999)&#10;  &#10;  At index 1 diff: 5 != 6&#10;  Use -v to get more diff">E   assert (6, 5, 16, 7, 15, 999) == (6, 6, 16, 7, 16, 999)
+      
+      At index 1 diff: 5 != 6
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[6]" time="0.001"><failure message="assert (7, 6, 17, 8, 16, 999) == (7, 7, 17, 8, 17, 999)&#10;  &#10;  At index 1 diff: 6 != 7&#10;  Use -v to get more diff">E   assert (7, 6, 17, 8, 16, 999) == (7, 7, 17, 8, 17, 999)
+      
+      At index 1 diff: 6 != 7
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[7]" time="0.000"><failure message="assert (8, 7, 18, 9, 17, 999) == (8, 8, 18, 9, 18, 999)&#10;  &#10;  At index 1 diff: 7 != 8&#10;  Use -v to get more diff">E   assert (8, 7, 18, 9, 17, 999) == (8, 8, 18, 9, 18, 999)
+      
+      At index 1 diff: 7 != 8
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[8]" time="0.000"><failure message="assert (9, 8, 19, 10, 18, 999) == (9, 9, 19, 10, 19, 999)&#10;  &#10;  At index 1 diff: 8 != 9&#10;  Use -v to get more diff">E   assert (9, 8, 19, 10, 18, 999) == (9, 9, 19, 10, 19, 999)
+      
+      At index 1 diff: 8 != 9
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[9]" time="0.001"><failure message="assert (10, 9, 20, 11, 19, 999) == (10, 10, 20, 11, 20, 999)&#10;  &#10;  At index 1 diff: 9 != 10&#10;  Use -v to get more diff">E   assert (10, 9, 20, 11, 19, 999) == (10, 10, 20, 11, 20, 999)
+      
+      At index 1 diff: 9 != 10
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[10]" time="0.000"><failure message="assert (11, 10, 21, 12, 20, 999) == (11, 11, 21, 12, 21, 999)&#10;  &#10;  At index 1 diff: 10 != 11&#10;  Use -v to get more diff">E   assert (11, 10, 21, 12, 20, 999) == (11, 11, 21, 12, 21, 999)
+      
+      At index 1 diff: 10 != 11
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[11]" time="0.001"><failure message="assert (12, 11, 22, 13, 21, 999) == (12, 12, 22, 13, 22, 999)&#10;  &#10;  At index 1 diff: 11 != 12&#10;  Use -v to get more diff">E   assert (12, 11, 22, 13, 21, 999) == (12, 12, 22, 13, 22, 999)
+      
+      At index 1 diff: 11 != 12
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[12]" time="0.000"><failure message="assert (13, 12, 23, 14, 22, 999) == (13, 13, 23, 14, 23, 999)&#10;  &#10;  At index 1 diff: 12 != 13&#10;  Use -v to get more diff">E   assert (13, 12, 23, 14, 22, 999) == (13, 13, 23, 14, 23, 999)
+      
+      At index 1 diff: 12 != 13
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[13]" time="0.001"><failure message="assert (14, 13, 24, 15, 23, 999) == (14, 14, 24, 15, 24, 999)&#10;  &#10;  At index 1 diff: 13 != 14&#10;  Use -v to get more diff">E   assert (14, 13, 24, 15, 23, 999) == (14, 14, 24, 15, 24, 999)
+      
+      At index 1 diff: 13 != 14
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[14]" time="0.001"><failure message="assert (15, 14, 25, 16, 24, 999) == (15, 15, 25, 16, 25, 999)&#10;  &#10;  At index 1 diff: 14 != 15&#10;  Use -v to get more diff">E   assert (15, 14, 25, 16, 24, 999) == (15, 15, 25, 16, 25, 999)
+      
+      At index 1 diff: 14 != 15
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[15]" time="0.001"><failure message="assert (16, 15, 26, 17, 25, 999) == (16, 16, 26, 17, 26, 999)&#10;  &#10;  At index 1 diff: 15 != 16&#10;  Use -v to get more diff">E   assert (16, 15, 26, 17, 25, 999) == (16, 16, 26, 17, 26, 999)
+      
+      At index 1 diff: 15 != 16
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[16]" time="0.001"><failure message="assert (17, 16, 27, 18, 26, 999) == (17, 17, 27, 18, 27, 999)&#10;  &#10;  At index 1 diff: 16 != 17&#10;  Use -v to get more diff">E   assert (17, 16, 27, 18, 26, 999) == (17, 17, 27, 18, 27, 999)
+      
+      At index 1 diff: 16 != 17
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[17]" time="0.000"><failure message="assert (18, 17, 28, 19, 27, 999) == (18, 18, 28, 19, 28, 999)&#10;  &#10;  At index 1 diff: 17 != 18&#10;  Use -v to get more diff">E   assert (18, 17, 28, 19, 27, 999) == (18, 18, 28, 19, 28, 999)
+      
+      At index 1 diff: 17 != 18
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[18]" time="0.000"><failure message="assert (19, 18, 29, 20, 28, 999) == (19, 19, 29, 20, 29, 999)&#10;  &#10;  At index 1 diff: 18 != 19&#10;  Use -v to get more diff">E   assert (19, 18, 29, 20, 28, 999) == (19, 19, 29, 20, 29, 999)
+      
+      At index 1 diff: 18 != 19
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[19]" time="0.000"><failure message="assert (20, 19, 30, 21, 29, 999) == (20, 20, 30, 21, 30, 999)&#10;  &#10;  At index 1 diff: 19 != 20&#10;  Use -v to get more diff">E   assert (20, 19, 30, 21, 29, 999) == (20, 20, 30, 21, 30, 999)
+      
+      At index 1 diff: 19 != 20
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[20]" time="0.001"><failure message="assert (21, 20, 31, 22, 30, 999) == (21, 21, 31, 22, 31, 999)&#10;  &#10;  At index 1 diff: 20 != 21&#10;  Use -v to get more diff">E   assert (21, 20, 31, 22, 30, 999) == (21, 21, 31, 22, 31, 999)
+      
+      At index 1 diff: 20 != 21
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[21]" time="0.000"><failure message="assert (22, 21, 32, 23, 31, 999) == (22, 22, 32, 23, 32, 999)&#10;  &#10;  At index 1 diff: 21 != 22&#10;  Use -v to get more diff">E   assert (22, 21, 32, 23, 31, 999) == (22, 22, 32, 23, 32, 999)
+      
+      At index 1 diff: 21 != 22
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[22]" time="0.001"><failure message="assert (23, 22, 33, 24, 32, 999) == (23, 23, 33, 24, 33, 999)&#10;  &#10;  At index 1 diff: 22 != 23&#10;  Use -v to get more diff">E   assert (23, 22, 33, 24, 32, 999) == (23, 23, 33, 24, 33, 999)
+      
+      At index 1 diff: 22 != 23
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[23]" time="0.000"><failure message="assert (24, 23, 34, 25, 33, 999) == (24, 24, 34, 25, 34, 999)&#10;  &#10;  At index 1 diff: 23 != 24&#10;  Use -v to get more diff">E   assert (24, 23, 34, 25, 33, 999) == (24, 24, 34, 25, 34, 999)
+      
+      At index 1 diff: 23 != 24
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[24]" time="0.000"><failure message="assert (25, 24, 35, 26, 34, 999) == (25, 25, 35, 26, 35, 999)&#10;  &#10;  At index 1 diff: 24 != 25&#10;  Use -v to get more diff">E   assert (25, 24, 35, 26, 34, 999) == (25, 25, 35, 26, 35, 999)
+      
+      At index 1 diff: 24 != 25
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[25]" time="0.001"><failure message="assert (26, 25, 36, 27, 35, 999) == (26, 26, 36, 27, 36, 999)&#10;  &#10;  At index 1 diff: 25 != 26&#10;  Use -v to get more diff">E   assert (26, 25, 36, 27, 35, 999) == (26, 26, 36, 27, 36, 999)
+      
+      At index 1 diff: 25 != 26
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[26]" time="0.001"><failure message="assert (27, 26, 37, 28, 36, 999) == (27, 27, 37, 28, 37, 999)&#10;  &#10;  At index 1 diff: 26 != 27&#10;  Use -v to get more diff">E   assert (27, 26, 37, 28, 36, 999) == (27, 27, 37, 28, 37, 999)
+      
+      At index 1 diff: 26 != 27
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[27]" time="0.001"><failure message="assert (28, 27, 38, 29, 37, 999) == (28, 28, 38, 29, 38, 999)&#10;  &#10;  At index 1 diff: 27 != 28&#10;  Use -v to get more diff">E   assert (28, 27, 38, 29, 37, 999) == (28, 28, 38, 29, 38, 999)
+      
+      At index 1 diff: 27 != 28
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[28]" time="0.001"><failure message="assert (29, 28, 39, 30, 38, 999) == (29, 29, 39, 30, 39, 999)&#10;  &#10;  At index 1 diff: 28 != 29&#10;  Use -v to get more diff">E   assert (29, 28, 39, 30, 38, 999) == (29, 29, 39, 30, 39, 999)
+      
+      At index 1 diff: 28 != 29
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[29]" time="0.001"><failure message="assert (30, 29, 40, 31, 39, 999) == (30, 30, 40, 31, 40, 999)&#10;  &#10;  At index 1 diff: 29 != 30&#10;  Use -v to get more diff">E   assert (30, 29, 40, 31, 39, 999) == (30, 30, 40, 31, 40, 999)
+      
+      At index 1 diff: 29 != 30
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[30]" time="0.001"><failure message="assert (31, 30, 41, 32, 40, 999) == (31, 31, 41, 32, 41, 999)&#10;  &#10;  At index 1 diff: 30 != 31&#10;  Use -v to get more diff">E   assert (31, 30, 41, 32, 40, 999) == (31, 31, 41, 32, 41, 999)
+      
+      At index 1 diff: 30 != 31
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[31]" time="0.001"><failure message="assert (32, 31, 42, 33, 41, 999) == (32, 32, 42, 33, 42, 999)&#10;  &#10;  At index 1 diff: 31 != 32&#10;  Use -v to get more diff">E   assert (32, 31, 42, 33, 41, 999) == (32, 32, 42, 33, 42, 999)
+      
+      At index 1 diff: 31 != 32
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[32]" time="0.001"><failure message="assert (33, 32, 43, 34, 42, 999) == (33, 33, 43, 34, 43, 999)&#10;  &#10;  At index 1 diff: 32 != 33&#10;  Use -v to get more diff">E   assert (33, 32, 43, 34, 42, 999) == (33, 33, 43, 34, 43, 999)
+      
+      At index 1 diff: 32 != 33
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[33]" time="0.000"><failure message="assert (34, 33, 44, 35, 43, 999) == (34, 34, 44, 35, 44, 999)&#10;  &#10;  At index 1 diff: 33 != 34&#10;  Use -v to get more diff">E   assert (34, 33, 44, 35, 43, 999) == (34, 34, 44, 35, 44, 999)
+      
+      At index 1 diff: 33 != 34
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[34]" time="0.000"><failure message="assert (35, 34, 45, 36, 44, 999) == (35, 35, 45, 36, 45, 999)&#10;  &#10;  At index 1 diff: 34 != 35&#10;  Use -v to get more diff">E   assert (35, 34, 45, 36, 44, 999) == (35, 35, 45, 36, 45, 999)
+      
+      At index 1 diff: 34 != 35
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[35]" time="0.001"><failure message="assert (36, 35, 46, 37, 45, 999) == (36, 36, 46, 37, 46, 999)&#10;  &#10;  At index 1 diff: 35 != 36&#10;  Use -v to get more diff">E   assert (36, 35, 46, 37, 45, 999) == (36, 36, 46, 37, 46, 999)
+      
+      At index 1 diff: 35 != 36
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[36]" time="0.000"><failure message="assert (37, 36, 47, 38, 46, 999) == (37, 37, 47, 38, 47, 999)&#10;  &#10;  At index 1 diff: 36 != 37&#10;  Use -v to get more diff">E   assert (37, 36, 47, 38, 46, 999) == (37, 37, 47, 38, 47, 999)
+      
+      At index 1 diff: 36 != 37
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[37]" time="0.000"><failure message="assert (38, 37, 48, 39, 47, 999) == (38, 38, 48, 39, 48, 999)&#10;  &#10;  At index 1 diff: 37 != 38&#10;  Use -v to get more diff">E   assert (38, 37, 48, 39, 47, 999) == (38, 38, 48, 39, 48, 999)
+      
+      At index 1 diff: 37 != 38
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[38]" time="0.000"><failure message="assert (39, 38, 49, 40, 48, 999) == (39, 39, 49, 40, 49, 999)&#10;  &#10;  At index 1 diff: 38 != 39&#10;  Use -v to get more diff">E   assert (39, 38, 49, 40, 48, 999) == (39, 39, 49, 40, 49, 999)
+      
+      At index 1 diff: 38 != 39
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[39]" time="0.000"><failure message="assert (40, 39, 50, 41, 49, 999) == (40, 40, 50, 41, 50, 999)&#10;  &#10;  At index 1 diff: 39 != 40&#10;  Use -v to get more diff">E   assert (40, 39, 50, 41, 49, 999) == (40, 40, 50, 41, 50, 999)
+      
+      At index 1 diff: 39 != 40
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[40]" time="0.001"><failure message="assert (41, 40, 51, 42, 50, 999) == (41, 41, 51, 42, 51, 999)&#10;  &#10;  At index 1 diff: 40 != 41&#10;  Use -v to get more diff">E   assert (41, 40, 51, 42, 50, 999) == (41, 41, 51, 42, 51, 999)
+      
+      At index 1 diff: 40 != 41
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[41]" time="0.000"><failure message="assert (42, 41, 52, 43, 51, 999) == (42, 42, 52, 43, 52, 999)&#10;  &#10;  At index 1 diff: 41 != 42&#10;  Use -v to get more diff">E   assert (42, 41, 52, 43, 51, 999) == (42, 42, 52, 43, 52, 999)
+      
+      At index 1 diff: 41 != 42
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[42]" time="0.000"><failure message="assert (43, 42, 53, 44, 52, 999) == (43, 43, 53, 44, 53, 999)&#10;  &#10;  At index 1 diff: 42 != 43&#10;  Use -v to get more diff">E   assert (43, 42, 53, 44, 52, 999) == (43, 43, 53, 44, 53, 999)
+      
+      At index 1 diff: 42 != 43
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[43]" time="0.000"><failure message="assert (44, 43, 54, 45, 53, 999) == (44, 44, 54, 45, 54, 999)&#10;  &#10;  At index 1 diff: 43 != 44&#10;  Use -v to get more diff">E   assert (44, 43, 54, 45, 53, 999) == (44, 44, 54, 45, 54, 999)
+      
+      At index 1 diff: 43 != 44
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[44]" time="0.001"><failure message="assert (45, 44, 55, 46, 54, 999) == (45, 45, 55, 46, 55, 999)&#10;  &#10;  At index 1 diff: 44 != 45&#10;  Use -v to get more diff">E   assert (45, 44, 55, 46, 54, 999) == (45, 45, 55, 46, 55, 999)
+      
+      At index 1 diff: 44 != 45
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[45]" time="0.001"><failure message="assert (46, 45, 56, 47, 55, 999) == (46, 46, 56, 47, 56, 999)&#10;  &#10;  At index 1 diff: 45 != 46&#10;  Use -v to get more diff">E   assert (46, 45, 56, 47, 55, 999) == (46, 46, 56, 47, 56, 999)
+      
+      At index 1 diff: 45 != 46
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[46]" time="0.001"><failure message="assert (47, 46, 57, 48, 56, 999) == (47, 47, 57, 48, 57, 999)&#10;  &#10;  At index 1 diff: 46 != 47&#10;  Use -v to get more diff">E   assert (47, 46, 57, 48, 56, 999) == (47, 47, 57, 48, 57, 999)
+      
+      At index 1 diff: 46 != 47
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[47]" time="0.001"><failure message="assert (48, 47, 58, 49, 57, 999) == (48, 48, 58, 49, 58, 999)&#10;  &#10;  At index 1 diff: 47 != 48&#10;  Use -v to get more diff">E   assert (48, 47, 58, 49, 57, 999) == (48, 48, 58, 49, 58, 999)
+      
+      At index 1 diff: 47 != 48
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[48]" time="0.000"><failure message="assert (49, 48, 59, 50, 58, 999) == (49, 49, 59, 50, 59, 999)&#10;  &#10;  At index 1 diff: 48 != 49&#10;  Use -v to get more diff">E   assert (49, 48, 59, 50, 58, 999) == (49, 49, 59, 50, 59, 999)
+      
+      At index 1 diff: 48 != 49
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[49]" time="0.000"><failure message="assert (50, 49, 60, 51, 59, 999) == (50, 50, 60, 51, 60, 999)&#10;  &#10;  At index 1 diff: 49 != 50&#10;  Use -v to get more diff">E   assert (50, 49, 60, 51, 59, 999) == (50, 50, 60, 51, 60, 999)
+      
+      At index 1 diff: 49 != 50
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[50]" time="0.000"><failure message="assert (51, 50, 61, 52, 60, 999) == (51, 51, 61, 52, 61, 999)&#10;  &#10;  At index 1 diff: 50 != 51&#10;  Use -v to get more diff">E   assert (51, 50, 61, 52, 60, 999) == (51, 51, 61, 52, 61, 999)
+      
+      At index 1 diff: 50 != 51
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[51]" time="0.000"><failure message="assert (52, 51, 62, 53, 61, 999) == (52, 52, 62, 53, 62, 999)&#10;  &#10;  At index 1 diff: 51 != 52&#10;  Use -v to get more diff">E   assert (52, 51, 62, 53, 61, 999) == (52, 52, 62, 53, 62, 999)
+      
+      At index 1 diff: 51 != 52
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[52]" time="0.000"><failure message="assert (53, 52, 63, 54, 62, 999) == (53, 53, 63, 54, 63, 999)&#10;  &#10;  At index 1 diff: 52 != 53&#10;  Use -v to get more diff">E   assert (53, 52, 63, 54, 62, 999) == (53, 53, 63, 54, 63, 999)
+      
+      At index 1 diff: 52 != 53
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[53]" time="0.000"><failure message="assert (54, 53, 64, 55, 63, 999) == (54, 54, 64, 55, 64, 999)&#10;  &#10;  At index 1 diff: 53 != 54&#10;  Use -v to get more diff">E   assert (54, 53, 64, 55, 63, 999) == (54, 54, 64, 55, 64, 999)
+      
+      At index 1 diff: 53 != 54
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[54]" time="0.000"><failure message="assert (55, 54, 65, 56, 64, 999) == (55, 55, 65, 56, 65, 999)&#10;  &#10;  At index 1 diff: 54 != 55&#10;  Use -v to get more diff">E   assert (55, 54, 65, 56, 64, 999) == (55, 55, 65, 56, 65, 999)
+      
+      At index 1 diff: 54 != 55
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[55]" time="0.000"><failure message="assert (56, 55, 66, 57, 65, 999) == (56, 56, 66, 57, 66, 999)&#10;  &#10;  At index 1 diff: 55 != 56&#10;  Use -v to get more diff">E   assert (56, 55, 66, 57, 65, 999) == (56, 56, 66, 57, 66, 999)
+      
+      At index 1 diff: 55 != 56
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[56]" time="0.000"><failure message="assert (57, 56, 67, 58, 66, 999) == (57, 57, 67, 58, 67, 999)&#10;  &#10;  At index 1 diff: 56 != 57&#10;  Use -v to get more diff">E   assert (57, 56, 67, 58, 66, 999) == (57, 57, 67, 58, 67, 999)
+      
+      At index 1 diff: 56 != 57
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[57]" time="0.000"><failure message="assert (58, 57, 68, 59, 67, 999) == (58, 58, 68, 59, 68, 999)&#10;  &#10;  At index 1 diff: 57 != 58&#10;  Use -v to get more diff">E   assert (58, 57, 68, 59, 67, 999) == (58, 58, 68, 59, 68, 999)
+      
+      At index 1 diff: 57 != 58
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[58]" time="0.000"><failure message="assert (59, 58, 69, 60, 68, 999) == (59, 59, 69, 60, 69, 999)&#10;  &#10;  At index 1 diff: 58 != 59&#10;  Use -v to get more diff">E   assert (59, 58, 69, 60, 68, 999) == (59, 59, 69, 60, 69, 999)
+      
+      At index 1 diff: 58 != 59
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[59]" time="0.000"><failure message="assert (60, 59, 70, 61, 69, 999) == (60, 60, 70, 61, 70, 999)&#10;  &#10;  At index 1 diff: 59 != 60&#10;  Use -v to get more diff">E   assert (60, 59, 70, 61, 69, 999) == (60, 60, 70, 61, 70, 999)
+      
+      At index 1 diff: 59 != 60
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[60]" time="0.001"><failure message="assert (61, 60, 71, 62, 70, 999) == (61, 61, 71, 62, 71, 999)&#10;  &#10;  At index 1 diff: 60 != 61&#10;  Use -v to get more diff">E   assert (61, 60, 71, 62, 70, 999) == (61, 61, 71, 62, 71, 999)
+      
+      At index 1 diff: 60 != 61
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[61]" time="0.001"><failure message="assert (62, 61, 72, 63, 71, 999) == (62, 62, 72, 63, 72, 999)&#10;  &#10;  At index 1 diff: 61 != 62&#10;  Use -v to get more diff">E   assert (62, 61, 72, 63, 71, 999) == (62, 62, 72, 63, 72, 999)
+      
+      At index 1 diff: 61 != 62
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[62]" time="0.001"><failure message="assert (63, 62, 73, 64, 72, 999) == (63, 63, 73, 64, 73, 999)&#10;  &#10;  At index 1 diff: 62 != 63&#10;  Use -v to get more diff">E   assert (63, 62, 73, 64, 72, 999) == (63, 63, 73, 64, 73, 999)
+      
+      At index 1 diff: 62 != 63
+      Use -v to get more diff</failure></testcase><testcase classname="mutant" name="test_closure[63]" time="0.001"><failure message="assert (64, 63, 74, 65, 73, 999) == (64, 64, 74, 65, 74, 999)&#10;  &#10;  At index 1 diff: 63 != 64&#10;  Use -v to get more diff">E   assert (64, 63, 74, 65, 73, 999) == (64, 64, 74, 65, 74, 999)
+      
+      At index 1 diff: 63 != 64
+      Use -v to get more diff</failure></testcase></testsuite></testsuites>

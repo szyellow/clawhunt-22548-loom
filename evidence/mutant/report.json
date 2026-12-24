@@ -1,0 +1,107 @@
+{
+  "variant": "mutant",
+  "points": {
+    "core": 0,
+    "edges": 20,
+    "public": 20,
+    "lifetime": 0,
+    "regression": 0,
+    "scope": 5,
+    "style": 5
+  },
+  "score": 50,
+  "blockers": [
+    "captured_object_missing",
+    "capture_semantics"
+  ],
+  "accepted": false,
+  "input": "def counter(n):\n    def inc():\n        n = n + 1\n        return n\n    def read():\n        return n\n    return (inc, read)\na: local = counter(0)\nb: local = counter(10)\n(a[0](), a[1](), b[0](), a[0](), b[1]())\n",
+  "expected": [
+    1,
+    1,
+    11,
+    2,
+    11
+  ],
+  "actual": [
+    1,
+    1,
+    11,
+    2,
+    11
+  ],
+  "first_difference_zero_based": null,
+  "changed": [
+    "loom/frames.py",
+    "tests/test_regression.py"
+  ],
+  "checks": {
+    "repro": {
+      "command": "python -m loom repro.loom",
+      "exit": 0,
+      "output": "[1, 1, 11, 2, 11]"
+    },
+    "core": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<task>\\tests <task>\\tests\\test_closure.py --junitxml=<task>\\evidence\\mutant\\core.xml",
+      "exit": 1,
+      "output": "..................F.                                                     [100%]\n================================== FAILURES ===================================\n_______________________________ test_transitive _______________________________\n<task>\\tests\\test_closure.py:67: in test_transitive\n    assert run(\"\"\"x: local = 3\nloom\\runtime.py:121: in run\n    return VM().load(source, initial)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:42: in load\n    return self.block(tree.body, scope, plan)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:72: in block\n    scope.local[node.target.id] = Cell(expr(node.value))\n                                       ^^^^^^^^^^^^^^^^\nloom\\runtime.py:67: in expr\n    return self.eval(node, scope, plan)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:108: in eval\n    return self.call(sub(node.func), *(sub(a) for a in node.args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:56: in call\n    self.block(fn.node.body, scope, fn.plan)\nloom\\runtime.py:78: in block\n    scope.make(node, plan)\nloom\\frames.py:39: in make\n    table[key] = self.slot((depth - 1, name), node)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\frames.py:32: in slot\n    raise LoomError(\"unbound\", node, spelling)\nE   loom.syntax.LoomError: unbound at 5:13: step\n=========================== short test summary info ===========================\nFAILED tests\\test_closure.py::test_transitive\n1 failed, 19 passed in 0.12s",
+      "tests": 20,
+      "failed": [
+        "test_transitive"
+      ],
+      "skipped": 0
+    },
+    "edges": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<task>\\tests <task>\\tests\\test_edges.py --junitxml=<task>\\evidence\\mutant\\edges.xml",
+      "exit": 0,
+      "output": "........                                                                 [100%]\n8 passed in 0.06s",
+      "tests": 8,
+      "failed": [],
+      "skipped": 0
+    },
+    "lifetime": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<task>\\tests <task>\\tests\\test_lifetime.py --junitxml=<task>\\evidence\\mutant\\lifetime.xml",
+      "exit": 1,
+      "output": ".F.                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_selective_capture ____________________________\n<task>\\tests\\test_lifetime.py:44: in test_selective_capture\n    leaf = vm.call(middle)\n           ^^^^^^^^^^^^^^^\nloom\\runtime.py:56: in call\n    self.block(fn.node.body, scope, fn.plan)\nloom\\runtime.py:78: in block\n    scope.make(node, plan)\nloom\\frames.py:39: in make\n    table[key] = self.slot((depth - 1, name), node)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\frames.py:32: in slot\n    raise LoomError(\"unbound\", node, spelling)\nE   loom.syntax.LoomError: unbound at 5:9: leaf\n=========================== short test summary info ===========================\nFAILED tests\\test_lifetime.py::test_selective_capture\n1 failed, 2 passed in 0.12s",
+      "tests": 3,
+      "failed": [
+        "test_selective_capture"
+      ],
+      "skipped": 0
+    },
+    "public": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<temp>\\work tests/test_public.py --junitxml=<task>\\evidence\\mutant\\public.xml",
+      "exit": 0,
+      "output": ".....                                                                    [100%]\n5 passed in 0.06s",
+      "tests": 5,
+      "failed": [],
+      "skipped": 0
+    },
+    "positive": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<temp>\\work tests/test_regression.py --junitxml=<task>\\evidence\\mutant\\positive.xml",
+      "exit": 1,
+      "output": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_____________________________ test_skipped_scope ______________________________\ntests\\test_regression.py:20: in test_skipped_scope\n    assert run(\"\"\"def owner(x):\nloom\\runtime.py:121: in run\n    return VM().load(source, initial)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:42: in load\n    return self.block(tree.body, scope, plan)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:72: in block\n    scope.local[node.target.id] = Cell(expr(node.value))\n                                       ^^^^^^^^^^^^^^^^\nloom\\runtime.py:67: in expr\n    return self.eval(node, scope, plan)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:108: in eval\n    return self.call(sub(node.func), *(sub(a) for a in node.args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:56: in call\n    self.block(fn.node.body, scope, fn.plan)\nloom\\runtime.py:78: in block\n    scope.make(node, plan)\nloom\\frames.py:39: in make\n    table[key] = self.slot((depth - 1, name), node)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\frames.py:32: in slot\n    raise LoomError(\"unbound\", node, spelling)\nE   loom.syntax.LoomError: unbound at 3:9: leaf\n=========================== short test summary info ===========================\nFAILED tests/test_regression.py::test_skipped_scope - loom.syntax.LoomError: ...\n1 failed, 1 passed in 0.11s",
+      "tests": 2,
+      "failed": [
+        "test_skipped_scope"
+      ],
+      "skipped": 0
+    },
+    "negative": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<temp>\\old tests/test_regression.py --junitxml=<task>\\evidence\\mutant\\negative.xml",
+      "exit": 1,
+      "output": "FF                                                                       [100%]\n================================== FAILURES ===================================\n___________________________ test_shared_not_global ____________________________\ntests\\test_regression.py:16: in test_shared_not_global\n    assert (vm.call(get), vm.call(other)) == (-4, 8)\nE   assert (8, 8) == (-4, 8)\nE     \nE     At index 0 diff: 8 != -4\nE     Use -v to get more diff\n_____________________________ test_skipped_scope ______________________________\ntests\\test_regression.py:20: in test_skipped_scope\n    assert run(\"\"\"def owner(x):\nloom\\runtime.py:121: in run\n    return VM().load(source, initial)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:42: in load\n    return self.block(tree.body, scope, plan)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:72: in block\n    scope.local[node.target.id] = Cell(expr(node.value))\n                                       ^^^^^^^^^^^^^^^^\nloom\\runtime.py:67: in expr\n    return self.eval(node, scope, plan)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:108: in eval\n    return self.call(sub(node.func), *(sub(a) for a in node.args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\runtime.py:56: in call\n    self.block(fn.node.body, scope, fn.plan)\nloom\\runtime.py:78: in block\n    scope.make(node, plan)\nloom\\frames.py:40: in make\n    table[key] = self.slot((depth - 1, name), node)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\frames.py:33: in slot\n    raise LoomError(\"unbound\", node, spelling)\nE   loom.syntax.LoomError: unbound at 3:9: leaf\n=========================== short test summary info ===========================\nFAILED tests/test_regression.py::test_shared_not_global - assert (8, 8) == (-...\nFAILED tests/test_regression.py::test_skipped_scope - loom.syntax.LoomError: ...\n2 failed in 0.09s",
+      "tests": 2,
+      "failed": [
+        "test_shared_not_global",
+        "test_skipped_scope"
+      ],
+      "skipped": 0
+    },
+    "style": {
+      "command": "python -m ruff check --no-cache .",
+      "exit": 0,
+      "output": "All checks passed!"
+    }
+  }
+}

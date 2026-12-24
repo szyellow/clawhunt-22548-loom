@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="7" time="0.089" timestamp="2026-12-23T09:32:35.833240+08:00"><testcase classname="tests.test_regression" name="test_escaped_pairs_share_only_within_one_call" time="0.001"><failure message="assert (5, 5) == (8, 5)&#10;  &#10;  At index 0 diff: 5 != 8&#10;  Use -v to get more diff">tests\test_regression.py:21: in test_escaped_pairs_share_only_within_one_call
+    assert (vm.call(get), vm.call(other_get)) == (8, 5)
+E   assert (5, 5) == (8, 5)
+E     
+E     At index 0 diff: 5 != 8
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_regression" name="test_forwarding_and_later_shadow" time="0.001"><failure message="assert (3, 13) == (4, 13)&#10;  &#10;  At index 0 diff: 3 != 4&#10;  Use -v to get more diff">tests\test_regression.py:41: in test_forwarding_and_later_shadow
+    assert (vm.call(read), vm.call(inner)) == (4, 13)
+E   assert (3, 13) == (4, 13)
+E     
+E     At index 0 diff: 3 != 4
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_regression" name="test_exception_unwind" time="0.001"><failure message="AssertionError: assert 2 == 7&#10; +  where 2 = run('saved: local = None\ndef escape(x):\n    def read():\n        return x\n    def write():\n        x = 7\n    saved = (read, write)\n    raise 1\ntry:\n    escape(2)\nexcept:\n    saved[1]()\nsaved[0]()')">tests\test_regression.py:45: in test_exception_unwind
+    assert run("""saved: local = None
+E   AssertionError: assert 2 == 7
+E    +  where 2 = run('saved: local = None\ndef escape(x):\n    def read():\n        return x\n    def write():\n        x = 7\n    saved = (read, write)\n    raise 1\ntry:\n    escape(2)\nexcept:\n    saved[1]()\nsaved[0]()')</failure></testcase><testcase classname="tests.test_regression" name="test_recursive_generations" time="0.001"><failure message="assert (1, 0) == (2, 1)&#10;  &#10;  At index 0 diff: 1 != 2&#10;  Use -v to get more diff">tests\test_regression.py:61: in test_recursive_generations
+    assert run("""def build(n):
+E   assert (1, 0) == (2, 1)
+E     
+E     At index 0 diff: 1 != 2
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.test_regression" name="test_unbound_is_deferred[missing = 1]" time="0.001" /><testcase classname="tests.test_regression" name="test_unbound_is_deferred[missing]" time="0.002" /><testcase classname="tests.test_regression" name="test_only_required_objects_survive" time="0.012"><failure message="assert None is not None&#10; +  where None = &lt;weakref at 0x00000183BE1A6D90; dead&gt;()">tests\test_regression.py:110: in test_only_required_objects_survive
+    assert live() is not None
+E   assert None is not None
+E    +  where None = &lt;weakref at 0x00000183BE1A6D90; dead&gt;()</failure></testcase></testsuite></testsuites>

@@ -1,0 +1,10 @@
+def counter(n):
+    def inc():
+        n = n + 1
+        return n
+    def read():
+        return n
+    return (inc, read)
+a: local = counter(0)
+b: local = counter(10)
+(a[0](), a[1](), b[0](), a[0](), b[1]())

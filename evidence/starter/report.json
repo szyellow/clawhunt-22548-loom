@@ -1,0 +1,108 @@
+{
+  "variant": "starter",
+  "points": {
+    "core": 0,
+    "edges": 0,
+    "public": 0,
+    "lifetime": 0,
+    "regression": 0,
+    "scope": 5,
+    "style": 5
+  },
+  "score": 10,
+  "blockers": [
+    "repro_capture",
+    "captured_object_missing",
+    "capture_semantics"
+  ],
+  "accepted": false,
+  "input": "def counter(n):\n    def inc():\n        n = n + 1\n        return n\n    def read():\n        return n\n    return (inc, read)\na: local = counter(0)\nb: local = counter(10)\n(a[0](), a[1](), b[0](), a[0](), b[1]())\n",
+  "expected": [
+    1,
+    1,
+    11,
+    2,
+    11
+  ],
+  "actual": [
+    1,
+    0,
+    11,
+    2,
+    10
+  ],
+  "first_difference_zero_based": 1,
+  "changed": [],
+  "checks": {
+    "repro": {
+      "command": "python -m loom repro.loom",
+      "exit": 0,
+      "output": "[1, 0, 11, 2, 10]"
+    },
+    "core": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<task>\\tests <task>\\tests\\test_closure.py --junitxml=<task>\\evidence\\starter\\core.xml",
+      "exit": 1,
+      "output": "FFFFFFFFFFFFFFFF.FFF                                                     [100%]\n================================== FAILURES ===================================\n_____________________________ test_interleaved[0] _____________________________\n<task>\\tests\\test_closure.py:40: in test_interleaved\n    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)\nE   AssertionError: (0, 0, 3, 3, 3)\nE   assert 100 == 103\nE    +  where 100 = call(Function(node=<ast.FunctionDef object at 0x00000200F7ADFC10>, plan=<loom.resolve.Resolver object at 0x00000200F6136120>, captures={(1, 'n'): Cell(value=100)}))\nE    +    where call = <loom.runtime.VM object at 0x00000200F6135FA0>.call\nE    +  and   103 = <function oracle.<locals>.<lambda> at 0x00000200F7AD4860>()\n_____________________________ test_interleaved[1] _____________________________\n<task>\\tests\\test_closure.py:40: in test_interleaved\n    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)\nE   AssertionError: (1, 0, 1, 9, 1)\nE   assert 1 == 10\nE    +  where 1 = call(Function(node=<ast.FunctionDef object at 0x00000200F7AD1D10>, plan=<loom.resolve.Resolver object at 0x00000200F60AB110>, captures={(1, 'n'): Cell(value=1)}))\nE    +    where call = <loom.runtime.VM object at 0x00000200F60AB770>.call\nE    +  and   10 = <function oracle.<locals>.<lambda> at 0x00000200F7AD6980>()\n_____________________________ test_interleaved[2] _____________________________\n<task>\\tests\\test_closure.py:40: in test_interleaved\n    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)\nE   AssertionError: (2, 0, 0, -7, 0)\nE   assert 2 == -5\nE    +  where 2 = call(Function(node=<ast.FunctionDef object at 0x00000200F7AC1250>, plan=<loom.resolve.Resolver object at 0x00000200F61E0110>, captures={(1, 'n'): Cell(value=2)}))\nE    +    where call = <loom.runtime.VM object at 0x00000200F61E2720>.call\nE    +  and   -5 = <function oracle.<locals>.<lambda> at 0x00000200F7AD76A0>()\n_____________________________ test_interleaved[3] _____________________________\n<task>\\tests\\test_closure.py:40: in test_interleaved\n    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)\nE   AssertionError: (3, 0, 1, 9, 1)\nE   assert 3 == 12\nE    +  where 3 = call(Function(node=<ast.FunctionDef object at 0x00000200F7A6C310>, plan=<loom.resolve.Resolver object at 0x00000200F60ABD70>, captures={(1, 'n'): Cell(value=3)}))\nE    +    where call = <loom.runtime.VM object at 0x00000200F60ABD40>.cal",
+      "tests": 20,
+      "failed": [
+        "test_interleaved[0]",
+        "test_interleaved[1]",
+        "test_interleaved[2]",
+        "test_interleaved[3]",
+        "test_interleaved[4]",
+        "test_interleaved[5]",
+        "test_interleaved[6]",
+        "test_interleaved[7]",
+        "test_interleaved[8]",
+        "test_interleaved[9]",
+        "test_interleaved[10]",
+        "test_interleaved[11]",
+        "test_interleaved[12]",
+        "test_interleaved[13]",
+        "test_interleaved[14]",
+        "test_interleaved[15]",
+        "test_assignment_only",
+        "test_transitive",
+        "test_late_shadow"
+      ],
+      "skipped": 0
+    },
+    "edges": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<task>\\tests <task>\\tests\\test_edges.py --junitxml=<task>\\evidence\\starter\\edges.xml",
+      "exit": 1,
+      "output": "FF......                                                                 [100%]\n================================== FAILURES ===================================\n_________________________________ test_unwind _________________________________\n<task>\\tests\\test_edges.py:6: in test_unwind\n    assert run(\"\"\"save: local = None\nE   assert (3, 4, 3) == (3, 4, 4)\nE     \nE     At index 2 diff: 3 != 4\nE     Use -v to get more diff\n_________________________ test_recursive_generations __________________________\n<task>\\tests\\test_edges.py:23: in test_recursive_generations\n    assert run(\"\"\"def descend(n):\nE   assert (12, 11, 10, 1, 2, 0) == (12, 11, 10, 11, 12, 10)\nE     \nE     At index 3 diff: 1 != 11\nE     Use -v to get more diff\n=========================== short test summary info ===========================\nFAILED tests\\test_edges.py::test_unwind\nFAILED tests\\test_edges.py::test_recursive_generations\n2 failed, 6 passed in 0.10s",
+      "tests": 8,
+      "failed": [
+        "test_unwind",
+        "test_recursive_generations"
+      ],
+      "skipped": 0
+    },
+    "lifetime": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<task>\\tests <task>\\tests\\test_lifetime.py --junitxml=<task>\\evidence\\starter\\lifetime.xml",
+      "exit": 1,
+      "output": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n___________________________ test_selective_capture ____________________________\n<task>\\tests\\test_lifetime.py:44: in test_selective_capture\n    leaf = vm.call(middle)\n           ^^^^^^^^^^^^^^^\nloom\\runtime.py:56: in call\n    self.block(fn.node.body, scope, fn.plan)\nloom\\runtime.py:78: in block\n    scope.make(node, plan)\nloom\\frames.py:40: in make\n    table[key] = self.slot((depth - 1, name), node)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nloom\\frames.py:33: in slot\n    raise LoomError(\"unbound\", node, spelling)\nE   loom.syntax.LoomError: unbound at 5:9: leaf\n___________________________ test_overwrite_release ____________________________\n<task>\\tests\\test_lifetime.py:70: in test_overwrite_release\n    assert ref() is None and vm.call(get) == 37\nE   AssertionError: assert (<test_lifetime.Marker object at 0x00000196F3CEBCE0> is None)\nE    +  where <test_lifetime.Marker object at 0x00000196F3CEBCE0> = <weakref at 0x00000196F2FE5AD0; to 'Marker' at 0x00000196F3CEBCE0>()\n=========================== short test summary info ===========================\nFAILED tests\\test_lifetime.py::test_selective_capture\nFAILED tests\\test_lifetime.py::test_overwrite_release\n2 failed, 1 passed in 0.11s",
+      "tests": 3,
+      "failed": [
+        "test_selective_capture",
+        "test_overwrite_release"
+      ],
+      "skipped": 0
+    },
+    "public": {
+      "command": "python -m pytest -p no:cacheprovider -q --tb=short --rootdir=<temp>\\work tests/test_public.py --junitxml=<task>\\evidence\\starter\\public.xml",
+      "exit": 1,
+      "output": "F....                                                                    [100%]\n================================== FAILURES ===================================\n______________________________ test_reproduction ______________________________\ntests\\test_public.py:10: in test_reproduction\n    assert run(script.read_text(encoding=\"utf-8\")) == (1, 1, 11, 2, 11)\nE   assert (1, 0, 11, 2, 10) == (1, 1, 11, 2, 11)\nE     \nE     At index 1 diff: 0 != 1\nE     Use -v to get more diff\n=========================== short test summary info ===========================\nFAILED tests/test_public.py::test_reproduction - assert (1, 0, 11, 2, 10) == ...\n1 failed, 4 passed in 0.10s",
+      "tests": 5,
+      "failed": [
+        "test_reproduction"
+      ],
+      "skipped": 0
+    },
+    "style": {
+      "command": "python -m ruff check --no-cache .",
+      "exit": 0,
+      "output": "All checks passed!"
+    }
+  }
+}

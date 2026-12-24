@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="0.046" timestamp="2026-12-23T09:32:33.891865+08:00"><testcase classname="test_lifetime" name="test_module_release" time="0.005" /><testcase classname="test_lifetime" name="test_selective_capture" time="0.009" /><testcase classname="test_lifetime" name="test_overwrite_release" time="0.010" /></testsuite></testsuites>

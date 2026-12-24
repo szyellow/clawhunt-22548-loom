@@ -1,0 +1,22 @@
+schema_version = "1.4"
+
+[task]
+name = "loom/escaping-closures"
+authors = [{ name = "Loom benchmark contributors" }]
+
+[metadata]
+difficulty = "expert"
+difficulty_explanation = "Lexical forwarding, activation identity, exception unwinding and precise object lifetime"
+category = "programming"
+tags = ["bug-fixing", "interpreter", "lexical-scope", "python"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

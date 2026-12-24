@@ -1,0 +1,78 @@
+diff --git a/loom/frames.py b/loom/frames.py
+index 3053e0c..f923e0e 100644
+--- a/loom/frames.py
++++ b/loom/frames.py
+@@ -21,7 +21,6 @@ class Frame:
+     def __init__(self, captures=None):
+         self.local = {}
+         self.captures = {} if captures is None else captures
+-        self.exports = []
+ 
+     def slot(self, ref, node):
+         if ref is not None:
+@@ -38,11 +37,9 @@ class Frame:
+         for depth, name in plan.free[node]:
+             key = (depth, name)
+             table[key] = self.slot((depth - 1, name), node)
+-            self.exports.append((table, key))
+         own.value = Function(node, plan, table)
+ 
+     def close(self):
+-        for table, key in self.exports:
+-            table[key] = Cell(table[key].value)
+-        self.exports.clear()
++        # Escaping functions already own references to exactly the required cells.
++        # Drop this activation's roots without copying or mutating shared cells.
+         self.local.clear()
+diff --git a/loom/resolve.py b/loom/resolve.py
+index 66fd39c..089f2b6 100644
+--- a/loom/resolve.py
++++ b/loom/resolve.py
+@@ -36,7 +36,9 @@ class Resolver(ast.NodeVisitor):
+             if node.id in scope:
+                 slot = (depth, node.id)
+                 self.bindings[node] = slot
+-                if depth:
+-                    self.free[self.functions[-1]].add(slot)
++                # Each intermediary needs the link relative to its own frame.
++                for distance in range(1, depth + 1):
++                    owner = self.functions[-distance]
++                    self.free[owner].add((depth - distance + 1, node.id))
+                 return
+         self.bindings[node] = None
+diff --git a/tests/test_regression.py b/tests/test_regression.py
+new file mode 100644
+index 0000000..10585f4
+--- /dev/null
++++ b/tests/test_regression.py
+@@ -0,0 +1,30 @@
++from loom import VM, run
++
++
++def test_shared_not_global():
++    vm = VM()
++    new = vm.load("""def new(value):
++    def put(next_value):
++        value = next_value
++    def get():
++        return value
++    return (put, get)
++new""")
++    put, get = vm.call(new, 8)
++    _, other = vm.call(new, 8)
++    vm.call(put, -4)
++    assert (vm.call(get), vm.call(other)) == (-4, 8)
++
++
++def test_skipped_scope():
++    assert run("""def owner(x):
++    def build():
++        def leaf():
++            x = x + 2
++            return x
++        return leaf
++    return build
++build: local = owner(5)
++a: local = build()
++b: local = build()
++(a(), b(), a())""") == (7, 9, 11)

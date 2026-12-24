@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="19" skipped="0" tests="20" time="0.111" timestamp="2026-12-23T09:32:37.195744+08:00"><testcase classname="test_closure" name="test_interleaved[0]" time="0.001"><failure message="AssertionError: (0, 0, 3, 3, 3)&#10;assert 100 == 103&#10; +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7ADFC10&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F6136120&gt;, captures={(1, 'n'): Cell(value=100)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F6135FA0&gt;.call&#10; +  and   103 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD4860&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (0, 0, 3, 3, 3)
+E   assert 100 == 103
+E    +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7ADFC10&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F6136120&gt;, captures={(1, 'n'): Cell(value=100)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F6135FA0&gt;.call
+E    +  and   103 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD4860&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[1]" time="0.001"><failure message="AssertionError: (1, 0, 1, 9, 1)&#10;assert 1 == 10&#10; +  where 1 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD1D10&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F60AB110&gt;, captures={(1, 'n'): Cell(value=1)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F60AB770&gt;.call&#10; +  and   10 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD6980&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (1, 0, 1, 9, 1)
+E   assert 1 == 10
+E    +  where 1 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD1D10&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F60AB110&gt;, captures={(1, 'n'): Cell(value=1)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F60AB770&gt;.call
+E    +  and   10 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD6980&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[2]" time="0.001"><failure message="AssertionError: (2, 0, 0, -7, 0)&#10;assert 2 == -5&#10; +  where 2 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AC1250&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E0110&gt;, captures={(1, 'n'): Cell(value=2)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E2720&gt;.call&#10; +  and   -5 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD76A0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (2, 0, 0, -7, 0)
+E   assert 2 == -5
+E    +  where 2 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AC1250&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E0110&gt;, captures={(1, 'n'): Cell(value=2)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E2720&gt;.call
+E    +  and   -5 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD76A0&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[3]" time="0.001"><failure message="AssertionError: (3, 0, 1, 9, 1)&#10;assert 3 == 12&#10; +  where 3 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7A6C310&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F60ABD70&gt;, captures={(1, 'n'): Cell(value=3)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F60ABD40&gt;.call&#10; +  and   12 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD6DE0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (3, 0, 1, 9, 1)
+E   assert 3 == 12
+E    +  where 3 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7A6C310&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F60ABD70&gt;, captures={(1, 'n'): Cell(value=3)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F60ABD40&gt;.call
+E    +  and   12 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD6DE0&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[4]" time="0.001"><failure message="AssertionError: (4, 0, 1, 1, 1)&#10;assert 4 == 5&#10; +  where 4 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD0250&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61360C0&gt;, captures={(1, 'n'): Cell(value=4)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F6135F40&gt;.call&#10; +  and   5 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD4CC0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (4, 0, 1, 1, 1)
+E   assert 4 == 5
+E    +  where 4 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD0250&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61360C0&gt;, captures={(1, 'n'): Cell(value=4)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F6135F40&gt;.call
+E    +  and   5 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7AD4CC0&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[5]" time="0.001"><failure message="AssertionError: (5, 0, 2, 1, 2)&#10;assert -5 == -4&#10; +  where -5 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AC05D0&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E1730&gt;, captures={(1, 'n'): Cell(value=-5)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E1490&gt;.call&#10; +  and   -4 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B24720&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (5, 0, 2, 1, 2)
+E   assert -5 == -4
+E    +  where -5 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AC05D0&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E1730&gt;, captures={(1, 'n'): Cell(value=-5)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E1490&gt;.call
+E    +  and   -4 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B24720&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[6]" time="0.001"><failure message="AssertionError: (6, 0, 0, 3, 0)&#10;assert 6 == 9&#10; +  where 6 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7A6D850&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E1940&gt;, captures={(1, 'n'): Cell(value=6)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E2480&gt;.call&#10; +  and   9 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B24F40&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (6, 0, 0, 3, 0)
+E   assert 6 == 9
+E    +  where 6 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7A6D850&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E1940&gt;, captures={(1, 'n'): Cell(value=6)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E2480&gt;.call
+E    +  and   9 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B24F40&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[7]" time="0.001"><failure message="AssertionError: (7, 0, 2, -1, 2)&#10;assert -7 == -8&#10; +  where -7 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD95D0&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E2E40&gt;, captures={(1, 'n'): Cell(value=-7)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E3890&gt;.call&#10; +  and   -8 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B260C0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (7, 0, 2, -1, 2)
+E   assert -7 == -8
+E    +  where -7 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD95D0&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E2E40&gt;, captures={(1, 'n'): Cell(value=-7)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E3890&gt;.call
+E    +  and   -8 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B260C0&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[8]" time="0.001"><failure message="AssertionError: (8, 0, 1, 1, 1)&#10;assert 8 == 9&#10; +  where 8 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AE1350&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E48C0&gt;, captures={(1, 'n'): Cell(value=8)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E47D0&gt;.call&#10; +  and   9 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B26C00&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (8, 0, 1, 1, 1)
+E   assert 8 == 9
+E    +  where 8 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AE1350&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E48C0&gt;, captures={(1, 'n'): Cell(value=8)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E47D0&gt;.call
+E    +  and   9 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B26C00&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[9]" time="0.001"><failure message="AssertionError: (9, 0, 3, 9, 3)&#10;assert 100 == 109&#10; +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD0190&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E5A90&gt;, captures={(1, 'n'): Cell(value=100)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E5820&gt;.call&#10; +  and   109 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B27B00&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (9, 0, 3, 9, 3)
+E   assert 100 == 109
+E    +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AD0190&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E5A90&gt;, captures={(1, 'n'): Cell(value=100)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E5820&gt;.call
+E    +  and   109 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B27B00&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[10]" time="0.001"><failure message="AssertionError: (10, 0, 0, 3, 0)&#10;assert 10 == 13&#10; +  where 10 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AF9E50&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E5CA0&gt;, captures={(1, 'n'): Cell(value=10)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E6750&gt;.call&#10; +  and   13 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B404A0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (10, 0, 0, 3, 0)
+E   assert 10 == 13
+E    +  where 10 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AF9E50&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E5CA0&gt;, captures={(1, 'n'): Cell(value=10)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E6750&gt;.call
+E    +  and   13 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B404A0&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[11]" time="0.001"><failure message="AssertionError: (11, 0, 3, 9, 3)&#10;assert 100 == 109&#10; +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7B4A150&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E6AE0&gt;, captures={(1, 'n'): Cell(value=100)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61E7890&gt;.call&#10; +  and   109 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B41440&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (11, 0, 3, 9, 3)
+E   assert 100 == 109
+E    +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7B4A150&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61E6AE0&gt;, captures={(1, 'n'): Cell(value=100)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61E7890&gt;.call
+E    +  and   109 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B41440&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[12]" time="0.001"><failure message="AssertionError: (12, 0, 3, 1, 3)&#10;assert 100 == 101&#10; +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AEA950&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61ECB30&gt;, captures={(1, 'n'): Cell(value=100)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61EC8C0&gt;.call&#10; +  and   101 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B422A0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (12, 0, 3, 1, 3)
+E   assert 100 == 101
+E    +  where 100 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AEA950&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61ECB30&gt;, captures={(1, 'n'): Cell(value=100)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61EC8C0&gt;.call
+E    +  and   101 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B422A0&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[13]" time="0.001"><failure message="AssertionError: (13, 0, 2, 1, 2)&#10;assert -13 == -12&#10; +  where -13 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AF2D50&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61EDBB0&gt;, captures={(1, 'n'): Cell(value=-13)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61EDC70&gt;.call&#10; +  and   -12 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B43100&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (13, 0, 2, 1, 2)
+E   assert -13 == -12
+E    +  where -13 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7AF2D50&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61EDBB0&gt;, captures={(1, 'n'): Cell(value=-13)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61EDC70&gt;.call
+E    +  and   -12 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B43100&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[14]" time="0.001"><failure message="AssertionError: (14, 0, 0, 9, 0)&#10;assert 14 == 23&#10; +  where 14 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7B4B990&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61EF050&gt;, captures={(1, 'n'): Cell(value=14)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61EEAB0&gt;.call&#10; +  and   23 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B43CE0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (14, 0, 0, 9, 0)
+E   assert 14 == 23
+E    +  where 14 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7B4B990&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61EF050&gt;, captures={(1, 'n'): Cell(value=14)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61EEAB0&gt;.call
+E    +  and   23 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B43CE0&gt;()</failure></testcase><testcase classname="test_closure" name="test_interleaved[15]" time="0.001"><failure message="AssertionError: (15, 0, 1, -7, 1)&#10;assert 15 == 8&#10; +  where 15 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7B7EFD0&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61EE090&gt;, captures={(1, 'n'): Cell(value=15)}))&#10; +    where call = &lt;loom.runtime.VM object at 0x00000200F61EDF10&gt;.call&#10; +  and   8 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B434C0&gt;()">&lt;task&gt;\tests\test_closure.py:40: in test_interleaved
+    assert vm.call(actual[j][1]) == expected[j][1](), (seed, step, i, delta, j)
+E   AssertionError: (15, 0, 1, -7, 1)
+E   assert 15 == 8
+E    +  where 15 = call(Function(node=&lt;ast.FunctionDef object at 0x00000200F7B7EFD0&gt;, plan=&lt;loom.resolve.Resolver object at 0x00000200F61EE090&gt;, captures={(1, 'n'): Cell(value=15)}))
+E    +    where call = &lt;loom.runtime.VM object at 0x00000200F61EDF10&gt;.call
+E    +  and   8 = &lt;function oracle.&lt;locals&gt;.&lt;lambda&gt; at 0x00000200F7B434C0&gt;()</failure></testcase><testcase classname="test_closure" name="test_isolation" time="0.000" /><testcase classname="test_closure" name="test_assignment_only" time="0.001"><failure message="AssertionError: assert 0 == 13&#10; +  where 0 = run('def setup(x):\n    def read():\n        return x\n    def write(y):\n        x = y\n    return (read, write)\np: local = setup(0)\nalias: local = p[1]\nalias(13)\np[0]()')">&lt;task&gt;\tests\test_closure.py:51: in test_assignment_only
+    assert (
+E   AssertionError: assert 0 == 13
+E    +  where 0 = run('def setup(x):\n    def read():\n        return x\n    def write(y):\n        x = y\n    return (read, write)\np: local = setup(0)\nalias: local = p[1]\nalias(13)\np[0]()')</failure></testcase><testcase classname="test_closure" name="test_transitive" time="0.000"><failure message="loom.syntax.LoomError: unbound at 5:13: step">&lt;task&gt;\tests\test_closure.py:67: in test_transitive
+    assert run("""x: local = 3
+loom\runtime.py:121: in run
+    return VM().load(source, initial)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:42: in load
+    return self.block(tree.body, scope, plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:72: in block
+    scope.local[node.target.id] = Cell(expr(node.value))
+                                       ^^^^^^^^^^^^^^^^
+loom\runtime.py:67: in expr
+    return self.eval(node, scope, plan)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:108: in eval
+    return self.call(sub(node.func), *(sub(a) for a in node.args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\runtime.py:56: in call
+    self.block(fn.node.body, scope, fn.plan)
+loom\runtime.py:78: in block
+    scope.make(node, plan)
+loom\frames.py:40: in make
+    table[key] = self.slot((depth - 1, name), node)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+loom\frames.py:33: in slot
+    raise LoomError("unbound", node, spelling)
+E   loom.syntax.LoomError: unbound at 5:13: step</failure></testcase><testcase classname="test_closure" name="test_late_shadow" time="0.001"><failure message="assert (10, 999, 10, 999) == (10, 999, 11, 999)&#10;  &#10;  At index 2 diff: 10 != 11&#10;  Use -v to get more diff">&lt;task&gt;\tests\test_closure.py:83: in test_late_shadow
+    assert run("""def box(x):
+E   assert (10, 999, 10, 999) == (10, 999, 11, 999)
+E     
+E     At index 2 diff: 10 != 11
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>
